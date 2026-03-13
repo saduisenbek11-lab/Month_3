@@ -31,7 +31,7 @@ class _AddPage extends State<AddPage> {
         children: [
           const SizedBox(height: 40),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 19),
             child: TextField(
               controller: _controller,
               decoration: InputDecoration(
