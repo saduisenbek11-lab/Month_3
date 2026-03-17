@@ -1,8 +1,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_2_1/Add/add.dart';
+import 'package:flutter_application_2_1/Home/homeViuvModel.dart';
+import 'package:flutter_application_2_1/Home/home_State.dart';
 import 'package:flutter_application_2_1/Nastroyki/nastroyki.dart';
-
+import 'package:flutter_application_2_1/dataBase/app_dataBase.dart';
+import 'package:flutter_application_2_1/dataBase/app_reposit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Task {
   String name;
@@ -20,7 +24,51 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  late final HomeCubit cubit ;
   List<Task> tasks = [];
+  /* @override
+ void initState(){
+  super.initState();
+
+  final db = App_dataBase();
+  final repo = AppRepositImpl(db);
+  final vm = Homeviuvmodel(repo: repo);
+  cubit= HomeCubit(vm: vm);
+  cubit.fetchList();
+ }
+ @override
+  Widget build(BuildContext context) {
+    return BlocProvider.value(
+      value: cubit ,
+      child: Scaffold(
+        body: BlocBuilder <HomeCubit,HomeState>(builder: (context, state) {
+          if (state.isError){
+            return Center(child: Text("Возникла ошибка при работе данных"),);
+          }else if(state.item.isEmpty){
+            return Center(child: Text("Возникла ошибка при работе данных"),
+            );
+          }
+          return Scaffold(appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
+      ),     body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+         
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _MyHomePageState.new,
+        tooltip: 'Increment',
+        child: const Icon(Icons.add),
+      ),
+      );
+        },
+      ),
+      ),
+    );
+  } */
+
  @override
 Widget build(BuildContext context) {
   return Scaffold(
@@ -153,5 +201,5 @@ class PageNastroiki extends StatelessWidget {
       onTap: onTap,
       horizontalTitleGap: 8,
     );
-  }
+  } 
 }
