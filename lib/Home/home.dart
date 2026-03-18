@@ -30,7 +30,7 @@ Widget build(BuildContext context) {
       centerTitle: true,
       title: Text(
         widget.title,
-        style: const TextStyle(color: Colors.black),
+        style: const TextStyle(),
       ),
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1.0),
@@ -124,7 +124,7 @@ void _naviagateToAddPage() async {
         children: [
           DrawerHeader(
             decoration: BoxDecoration(
-              color: isDark ? Colors.black : const Color.fromARGB(255, 255, 255, 255),
+              color: isDark ? const Color.fromARGB(255, 255, 255, 255) : const Color.fromARGB(255, 255, 255, 255),
             ),
             child: const Text(
               "Меню",
@@ -132,7 +132,7 @@ void _naviagateToAddPage() async {
             ),
           ),
           ListTile(
-            leading: Icon(Icons.settings, color: isDark ? Colors.white : Colors.black87),
+            leading: Icon(Icons.settings, color: isDark ? Colors.white : const Color.fromARGB(221, 0, 0, 0)),
             title: const Text('Настройки'),
             onTap: () {
               Navigator.pop(context);
