@@ -1,12 +1,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_2_1/Add/add.dart';
-import 'package:flutter_application_2_1/Home/homeViuvModel.dart';
-import 'package:flutter_application_2_1/Home/home_State.dart';
+import 'package:flutter_application_2_1/Nastroyki/Themepracticeappstate.dart';
 import 'package:flutter_application_2_1/Nastroyki/nastroyki.dart';
-import 'package:flutter_application_2_1/dataBase/app_dataBase.dart';
-import 'package:flutter_application_2_1/dataBase/app_reposit.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
 
 class Task {
   String name;
@@ -17,58 +14,15 @@ class MyHomePage extends StatefulWidget {
   
   const MyHomePage({super.key, required this.title});
   final String title;
-  
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  late final HomeCubit cubit ;
+  
+  late final  cubit ;
   List<Task> tasks = [];
-  /* @override
- void initState(){
-  super.initState();
-
-  final db = App_dataBase();
-  final repo = AppRepositImpl(db);
-  final vm = Homeviuvmodel(repo: repo);
-  cubit= HomeCubit(vm: vm);
-  cubit.fetchList();
- }
- @override
-  Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: cubit ,
-      child: Scaffold(
-        body: BlocBuilder <HomeCubit,HomeState>(builder: (context, state) {
-          if (state.isError){
-            return Center(child: Text("Возникла ошибка при работе данных"),);
-          }else if(state.item.isEmpty){
-            return Center(child: Text("Возникла ошибка при работе данных"),
-            );
-          }
-          return Scaffold(appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),     body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-         
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _MyHomePageState.new,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-      );
-        },
-      ),
-      ),
-    );
-  } */
-
  @override
 Widget build(BuildContext context) {
   return Scaffold(
@@ -76,7 +30,7 @@ Widget build(BuildContext context) {
       centerTitle: true,
       title: Text(
         widget.title,
-        style: const TextStyle(),
+        style: const TextStyle(color: Colors.black),
       ),
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1.0),
@@ -102,7 +56,7 @@ Widget build(BuildContext context) {
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 59, 74, 87),
+                    color: const Color.fromARGB(255, 4, 136, 252),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -137,6 +91,7 @@ Widget build(BuildContext context) {
     floatingActionButton: FloatingActionButton.extended(
       onPressed: _naviagateToAddPage,
       label: const Text("Добавить задачу"),
+      backgroundColor: Colors.blue,
       icon: const Icon(Icons.add),
     ),
     floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -155,29 +110,32 @@ void _naviagateToAddPage() async {
     });
   }
 }
-}
-class PageNastroiki extends StatelessWidget {
-  final String title; 
-  const PageNastroiki({super.key, required this.title}); 
+}class PageNastroiki extends StatelessWidget {
+  final String title;
+  const PageNastroiki({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
-    return Drawer( 
+    final isDark = Provider.of<Themepracticeappstate>(context).isDark;
+
+    return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration: const BoxDecoration(color: Colors.white),
-            child: Text(
-              "", 
-              style: const TextStyle(color: Colors.blue, fontSize: 18),
+            decoration: BoxDecoration(
+              color: isDark ? Colors.black : const Color.fromARGB(255, 255, 255, 255),
+            ),
+            child: const Text(
+              "Меню",
+              style: TextStyle(color: Color.fromARGB(255, 0, 0, 0), fontSize: 18),
             ),
           ),
-          drawerItem(
-            context,
-            icon: Icons.settings,
-            title: 'Настройки',
+          ListTile(
+            leading: Icon(Icons.settings, color: isDark ? Colors.white : Colors.black87),
+            title: const Text('Настройки'),
             onTap: () {
+              Navigator.pop(context);
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const Nastroyki()),
@@ -188,18 +146,4 @@ class PageNastroiki extends StatelessWidget {
       ),
     );
   }
-
-  Widget drawerItem(
-    BuildContext context, {
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-  }) {
-    return ListTile(
-      leading: Icon(icon, color: Colors.black87),
-      title: Text(title),
-      onTap: onTap,
-      horizontalTitleGap: 8,
-    );
-  } 
 }

@@ -1,4 +1,4 @@
-import 'package:flutter_application_2_1/Home/home_State.dart';
+/*import 'package:flutter_application_2_1/Home/home_State.dart';
 import 'package:flutter_application_2_1/dataBase/app_reposit.dart';
 import 'package:flutter_application_2_1/todo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,4 +27,4 @@ class HomeCubit extends Cubit<HomeState>{
      emit(state.copyWith(item: [], isError: true));
     }
   }
-}
+}  */

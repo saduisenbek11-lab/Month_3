@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
-import 'Home/home.dart';
+import 'package:flutter_application_2_1/Home/home.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_application_2_1/Nastroyki/Themepracticeappstate.dart';
+
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => Themepracticeappstate(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -10,19 +18,37 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeState = Provider.of<Themepracticeappstate>(context);
+
     return MaterialApp(
-    debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
+      themeMode: themeState.thememode,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 22, 77, 108)),
+        brightness: Brightness.light,
+        colorSchemeSeed: const Color.fromARGB(255, 7, 25, 35),
+        scaffoldBackgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 255, 255, 255),
+        ),
       ),
-      home: const MyHomePage(title: 'Мои задачи '),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color.fromARGB(255, 17, 21, 49),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 45, 42, 70),
+        ),
+      ),
+      home: const MyHomePage(title: "Ваши задачи"),
     );
   }
-  }
-class Task{
-  String name ;
-  bool isDone ;
-  Task({required this.name, this.isDone = false});
+}
+
+class Task {
+  final String name;
+  final String title;
+  bool isDone;
+  Task({required this.name, this.isDone = false, required this.title});
 }
